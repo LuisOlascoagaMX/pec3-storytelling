@@ -12,15 +12,16 @@ main{width:100%;aspect-ratio:16/9;min-height:0;display:block}iframe{border:0;wid
 nav{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:5px 14px;min-height:42px;background:var(--paper);flex-shrink:0}.act{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--slate);line-height:1.25}.controls,.right{display:flex;align-items:center;gap:3px}.right{justify-content:flex-end}.count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--slate);white-space:nowrap}button{cursor:pointer;border:0;background:transparent;color:var(--navy);font:inherit;min-width:30px;height:30px;border-radius:5px}button:hover:not(:disabled){background:#EAE5DA}button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}button:disabled{opacity:.3;cursor:default}.arrow{font-size:25px;line-height:1}.dot{display:grid;place-items:center;min-width:20px;padding:0}.dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--rule)}.dot[aria-current="step"]::after{background:var(--rust);width:10px;height:10px}.full{font-size:19px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:880px){body{padding:8px}.presentation{width:min(100%,calc((100dvh - 88px)*16/9))}nav{grid-template-columns:1fr auto;gap:3px;padding:4px 8px}.act{grid-column:1/-1;text-align:center;font-size:10px}.controls{justify-content:center;gap:1px}.dot{min-width:18px}}
 @media(max-width:620px){body{justify-content:flex-start;align-items:center;padding:6px}.presentation{width:100%}nav{grid-template-columns:1fr;gap:2px}.act{grid-column:1}.controls{justify-content:center}.right{justify-content:center}.dot{min-width:16px}.arrow{min-width:25px}.full{min-width:24px}}
+.transition{width:100%;height:100%;min-height:0;background:var(--paper);padding:clamp(18px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.7vw,26px);text-align:center}.transition[hidden]{display:none}.transition .eyebrow{color:#087873;font-size:clamp(12px,1.2vw,18px);font-weight:700;letter-spacing:.08em}.transition h1{font:700 clamp(22px,3.2vw,48px)/1.16 Georgia,serif;margin:0;color:var(--navy)}.transition p{color:var(--slate);font-size:clamp(13px,1.5vw,22px);line-height:1.4;margin:0}.transition .rule{border:0;border-top:2px solid var(--rule);width:100%;margin:0}.transition a{display:inline-flex;align-self:center;justify-content:center;align-items:center;background:#087873;color:white;padding:.8em 1.4em;border-radius:6px;font-weight:700;font-size:clamp(14px,1.55vw,23px);text-decoration:none}.transition a:hover{background:#065c59}.transition .url{font-size:clamp(10px,1vw,14px);overflow-wrap:anywhere}.transition .hint{font-size:clamp(11px,1.1vw,16px)}iframe[hidden]{display:none}@media(max-width:620px){.transition{padding:16px;gap:10px}.transition h1{font-size:21px}.transition p{font-size:12px}.transition .hint,.transition .url{font-size:10px}}
 </style>
 </head>
 <body>
 <div class="presentation">
-<main><iframe id="story" name="Storyembed" title="Presentación académica PEC3" src="https://flo.uri.sh/story/3884867/embed?auto=1#slide-0" allowfullscreen sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe></main>
-<nav aria-label="Navegación de las doce diapositivas" id="navigation">
+<main><iframe id="story" name="Storyembed" title="Presentación académica PEC3" src="https://flo.uri.sh/story/3884867/embed?auto=1#slide-0" allowfullscreen sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe><section class="transition" id="transition" hidden aria-label="Demostración del storytelling"><div class="eyebrow">BLOQUE 4 · DEMOSTRACIÓN E INTERACTIVIDAD</div><hr class="rule"><h1>¿Reservar en temporada alta siempre significa pagar más?</h1><p>Storytelling interactivo · Seis escenas · Navegación personalizada</p><a href="https://luisolascoagamx.github.io/pec3-storytelling/" target="_blank" rel="noopener noreferrer">Abrir storytelling original ↗</a><p class="url">https://luisolascoagamx.github.io/pec3-storytelling/</p><p class="hint">Al finalizar la demostración, vuelve a esta pestaña y continúa con A09.</p></section></main>
+<nav aria-label="Navegación de las doce diapositivas y la transición" id="navigation">
 <span id="act" class="act">BLOQUE 1 · INTRODUCCIÓN</span>
 <div class="controls"><button id="prev" class="arrow" aria-label="Diapositiva anterior" title="Anterior (←)">‹</button><div id="dots" class="controls"></div><button id="next" class="arrow" aria-label="Diapositiva siguiente" title="Siguiente (→)">›</button></div>
-<div class="right"><span class="count" id="count">01 / 12</span><button id="full" class="full" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button></div>
+<div class="right"><span class="count" id="count">01 / 13</span><button id="full" class="full" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button></div>
 </nav>
 </div>
 <div id="announce" class="sr" aria-live="polite"></div>
@@ -37,19 +38,22 @@ const scenes=[
  ['Estructura narrativa','BLOQUE 3 · DECISIONES DE DISEÑO'],
  ['Técnicas visuales','BLOQUE 3 · DECISIONES DE DISEÑO'],
  ['Identidad editorial','BLOQUE 3 · DECISIONES DE DISEÑO'],
+ ['Demostración del storytelling','BLOQUE 4 · DEMOSTRACIÓN E INTERACTIVIDAD'],
  ['Pensamiento crítico e IA','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
  ['Revisión de interpretaciones','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
  ['Limitaciones y aportación','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
  ['Herramientas y cierre','BLOQUE 6 · HERRAMIENTAS Y CIERRE']
 ];
 const frame=document.getElementById('story'),prev=document.getElementById('prev'),next=document.getElementById('next'),full=document.getElementById('full'),stage=frame.parentElement;
+const transition=document.getElementById('transition');
+const transitionIndex=8;
 let current=0;
 const allowedOrigins=new Set(['https://flo.uri.sh','https://public.flourish.studio']);
-function minimumHeight(){return Math.ceil(stage.getBoundingClientRect().width*9/16)}
+function minimumHeight(){const h=Math.ceil(stage.getBoundingClientRect().width*9/16);return current===transitionIndex?Math.max(h,window.matchMedia('(max-width:620px)').matches?300:0):h}
 function sizeStage(){stage.style.aspectRatio='auto';stage.style.height=minimumHeight()+'px'}
 // Permitir que Flourish amplíe la escena si el contenido requiere más alto.
 window.addEventListener('message',event=>{
-  if(event.source!==frame.contentWindow||!allowedOrigins.has(event.origin))return;
+  if(current===transitionIndex||event.source!==frame.contentWindow||!allowedOrigins.has(event.origin))return;
   let message=event.data;
   if(typeof message==='string'){try{message=JSON.parse(message)}catch{return}}
   if(!message||message.source!=='Flourish'||message.context!=='iframe.resize')return;
@@ -60,7 +64,7 @@ window.addEventListener('message',event=>{
 });
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(sizeStage,100)});
-const buttons=scenes.map(([name],i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',`Diapositiva ${i+1}: ${name}`);b.title=`A${String(i+1).padStart(2,'0')} · ${name}`;b.addEventListener('click',()=>go(i));document.getElementById('dots').appendChild(b);return b});
+const buttons=scenes.map(([name],i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',`Diapositiva ${i+1}: ${name}`);b.title=i===transitionIndex?'Demostración del storytelling':`A${String(i+1-(i>transitionIndex?1:0)).padStart(2,'0')} · ${name}`;b.addEventListener('click',()=>go(i));document.getElementById('dots').appendChild(b);return b});
 function render(){
  document.getElementById('act').textContent=scenes[current][1];
  document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
@@ -68,7 +72,7 @@ function render(){
  buttons.forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  document.getElementById('announce').textContent=`Diapositiva ${current+1} de ${scenes.length}: ${scenes[current][0]}`;
 }
-function go(i){const target=Math.max(0,Math.min(scenes.length-1,i));if(target===current)return;current=target;sizeStage();frame.src=base+'#slide-'+current;render()}
+function go(i){const target=Math.max(0,Math.min(scenes.length-1,i));if(target===current)return;current=target;const isTransition=current===transitionIndex;frame.hidden=isTransition;transition.hidden=!isTransition;sizeStage();if(!isTransition)frame.src=base+'#slide-'+(current>transitionIndex?current-1:current);render()}
 prev.addEventListener('click',()=>go(current-1));next.addEventListener('click',()=>go(current+1));
 async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){console.warn('Pantalla completa no disponible',e)}}
 full.addEventListener('click',toggleFull);
