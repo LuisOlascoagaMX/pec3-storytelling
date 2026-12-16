@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEC3 · Presentación académica</title>
+<style>
+:root{--paper:#F8F5EF;--navy:#173D55;--rust:#B55336;--slate:#59677A;--rule:#D9D3C8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#F3F3F3;color:var(--navy);font-family:Arial,sans-serif}body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:12px}
+.presentation{width:min(96vw,1600px,calc((100vh - 68px)*16/9));width:min(96vw,1600px,calc((100dvh - 68px)*16/9));max-width:100%;background:var(--paper);box-shadow:0 2px 15px #00000014;display:flex;flex-direction:column}
+main{width:100%;aspect-ratio:16/9;min-height:0;display:block}iframe{border:0;width:100%;height:100%;display:block;background:var(--paper)}
+nav{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:5px 14px;min-height:42px;background:var(--paper);flex-shrink:0}.act{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--slate);line-height:1.25}.controls,.right{display:flex;align-items:center;gap:3px}.right{justify-content:flex-end}.count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--slate);white-space:nowrap}button{cursor:pointer;border:0;background:transparent;color:var(--navy);font:inherit;min-width:30px;height:30px;border-radius:5px}button:hover:not(:disabled){background:#EAE5DA}button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}button:disabled{opacity:.3;cursor:default}.arrow{font-size:25px;line-height:1}.dot{display:grid;place-items:center;min-width:20px;padding:0}.dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--rule)}.dot[aria-current="step"]::after{background:var(--rust);width:10px;height:10px}.full{font-size:19px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:880px){body{padding:8px}.presentation{width:min(100%,calc((100dvh - 88px)*16/9))}nav{grid-template-columns:1fr auto;gap:3px;padding:4px 8px}.act{grid-column:1/-1;text-align:center;font-size:10px}.controls{justify-content:center;gap:1px}.dot{min-width:18px}}
+@media(max-width:620px){body{justify-content:flex-start;align-items:center;padding:6px}.presentation{width:100%}nav{grid-template-columns:1fr;gap:2px}.act{grid-column:1}.controls{justify-content:center}.right{justify-content:center}.dot{min-width:16px}.arrow{min-width:25px}.full{min-width:24px}}
+</style>
+</head>
+<body>
+<div class="presentation">
+<main><iframe id="story" name="Storyembed" title="Presentación académica PEC3" src="https://flo.uri.sh/story/3884867/embed?auto=1#slide-0" allowfullscreen sandbox="allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe></main>
+<nav aria-label="Navegación de las doce diapositivas" id="navigation">
+<span id="act" class="act">BLOQUE 1 · INTRODUCCIÓN</span>
+<div class="controls"><button id="prev" class="arrow" aria-label="Diapositiva anterior" title="Anterior (←)">‹</button><div id="dots" class="controls"></div><button id="next" class="arrow" aria-label="Diapositiva siguiente" title="Siguiente (→)">›</button></div>
+<div class="right"><span class="count" id="count">01 / 12</span><button id="full" class="full" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button></div>
+</nav>
+</div>
+<div id="announce" class="sr" aria-live="polite"></div>
+<noscript>Activa JavaScript para usar la navegación. <a href="https://public.flourish.studio/story/3884867/">Abrir la presentación original</a>.</noscript>
+<script>
+'use strict';
+const base='https://flo.uri.sh/story/3884867/embed?auto=1';
+const scenes=[
+ ['Introducción','BLOQUE 1 · INTRODUCCIÓN'],
+ ['Contexto y exploración','BLOQUE 2 · DATOS Y ANALÍTICA VISUAL'],
+ ['Descubrimientos analíticos','BLOQUE 2 · DATOS Y ANALÍTICA VISUAL'],
+ ['Validación y sensibilidad','BLOQUE 2 · DATOS Y ANALÍTICA VISUAL'],
+ ['Selección del insight y Big Idea','BLOQUE 2 · DATOS Y ANALÍTICA VISUAL'],
+ ['Estructura narrativa','BLOQUE 3 · DECISIONES DE DISEÑO'],
+ ['Técnicas visuales','BLOQUE 3 · DECISIONES DE DISEÑO'],
+ ['Identidad editorial','BLOQUE 3 · DECISIONES DE DISEÑO'],
+ ['Pensamiento crítico e IA','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
+ ['Revisión de interpretaciones','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
+ ['Limitaciones y aportación','BLOQUE 5 · CONCLUSIONES Y REFLEXIÓN CRÍTICA'],
+ ['Herramientas y cierre','BLOQUE 6 · HERRAMIENTAS Y CIERRE']
+];
+const frame=document.getElementById('story'),prev=document.getElementById('prev'),next=document.getElementById('next'),full=document.getElementById('full'),stage=frame.parentElement;
+let current=0;
+const allowedOrigins=new Set(['https://flo.uri.sh','https://public.flourish.studio']);
+function minimumHeight(){return Math.ceil(stage.getBoundingClientRect().width*9/16)}
+function sizeStage(){stage.style.aspectRatio='auto';stage.style.height=minimumHeight()+'px'}
+// Permitir que Flourish amplíe la escena si el contenido requiere más alto.
+window.addEventListener('message',event=>{
+  if(event.source!==frame.contentWindow||!allowedOrigins.has(event.origin))return;
+  let message=event.data;
+  if(typeof message==='string'){try{message=JSON.parse(message)}catch{return}}
+  if(!message||message.source!=='Flourish'||message.context!=='iframe.resize')return;
+  const requested=Number(message.height);
+  if(!Number.isFinite(requested)||requested<100||requested>20000)return;
+  const height=Math.max(Math.ceil(requested),minimumHeight());
+  if(stage.style.height!==height+'px'){stage.style.aspectRatio='auto';stage.style.height=height+'px'}
+});
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(sizeStage,100)});
+const buttons=scenes.map(([name],i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',`Diapositiva ${i+1}: ${name}`);b.title=`A${String(i+1).padStart(2,'0')} · ${name}`;b.addEventListener('click',()=>go(i));document.getElementById('dots').appendChild(b);return b});
+function render(){
+ document.getElementById('act').textContent=scenes[current][1];
+ document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');
+ prev.disabled=current===0;next.disabled=current===scenes.length-1;
+ buttons.forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ document.getElementById('announce').textContent=`Diapositiva ${current+1} de ${scenes.length}: ${scenes[current][0]}`;
+}
+function go(i){const target=Math.max(0,Math.min(scenes.length-1,i));if(target===current)return;current=target;sizeStage();frame.src=base+'#slide-'+current;render()}
+prev.addEventListener('click',()=>go(current-1));next.addEventListener('click',()=>go(current+1));
+async function toggleFull(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){console.warn('Pantalla completa no disponible',e)}}
+full.addEventListener('click',toggleFull);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.matches('input,textarea,select,[contenteditable=true]'))return;switch(e.key){case 'ArrowLeft':case 'PageUp':e.preventDefault();go(current-1);break;case 'ArrowRight':case 'PageDown':e.preventDefault();go(current+1);break;case 'Home':e.preventDefault();go(0);break;case 'End':e.preventDefault();go(scenes.length-1);break;case 'f':case 'F':e.preventDefault();toggleFull();break}});
+sizeStage();render();
+</script>
+</body>
+</html>
